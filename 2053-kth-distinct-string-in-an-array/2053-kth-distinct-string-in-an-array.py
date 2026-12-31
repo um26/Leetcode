@@ -1,18 +1,17 @@
 class Solution:
-    def kthDistinct(self, arr: List[str], k: int) -> str:
-        frequency_map = {}
+    def kthDistinct(self, arr: list[str], k: int) -> str:
+        # Step 1: Count frequency of each string
+        freq = {}
 
-        # First pass: Populate the frequency map
         for s in arr:
-            frequency_map[s] = frequency_map.get(s, 0) + 1
+            freq[s] = freq.get(s, 0) + 1
 
-        # Second pass: Find the k-th distinct string
+        # Step 2: Find kth distinct string
         for s in arr:
-            # Check if the current string is distinct
-            if frequency_map[s] == 1:
+            if freq[s] == 1:
                 k -= 1
-            # When k reaches 0, we have found the k-th distinct string
-            if k == 0:
-                return s
+
+                if k == 0:
+                    return s
 
         return ""
